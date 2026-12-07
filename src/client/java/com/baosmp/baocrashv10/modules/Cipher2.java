@@ -7,6 +7,8 @@ import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.component.DataComponentTypes; import net.minecraft.component.type.NbtComponent;
 import com.baosmp.baocrashv10.helpers.PacketHelper;
 import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger; // Added
+
 public class Cipher2 {
     private static ScheduledExecutorService ex;
     public static void send(int packets, int size, int count, int sleep, long loops) {
