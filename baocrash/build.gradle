@@ -1,67 +1,25 @@
 plugins {
-    id "fabric-loom" version "1.9-SNAPSHOT"
-    id "maven-publish"
+    id 'fabric-loom' version '1.9-SNAPSHOT'
 }
-
 version = project.mod_version
-group   = project.maven_group
-
-base {
-    archivesName = project.archives_base_name
-}
-
-repositories {
-    maven { url = "https://maven.fabricmc.net/" }
-    maven {
-        name = "ViaVersion"
-        url  = "https://repo.viaversion.com/"
-    }
-    maven {
-        name = "jitpack"
-        url  = "https://jitpack.io"
-    }
-    mavenCentral()
-}
-
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+loom { splitEnvironmentSourceSets() }
 dependencies {
-    // Minecraft + mappings
-    minecraft          "com.mojang:minecraft:${project.minecraft_version}"
-    mappings           "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-    modImplementation  "net.fabricmc:fabric-loader:${project.loader_version}"
-
-    // Fabric API (full)
-    modImplementation  "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-
-    // ViaLoadingBase – protocol version query used by crashers
-    // Try ViaVersion repo first; Jitpack as fallback if that repo is blocked.
-    // Pin to the last release known to target 1.21.x servers (3.0.0+).
-    modImplementation("de.florianmichael:ViaLoadingBase:3.0.0") {
-        transitive = false   // we only need the API; ViaVersion itself is a runtime dep
-    }
-    // If 3.0.0 is not on the ViaVersion repo for your env, replace with:
-    // modImplementation("com.github.FlorianMichael:ViaLoadingBase:3.0.0") { transitive = false }
+    minecraft "com.mojang:minecraft:1.21.4"
+    mappings "net.fabricmc:yarn:1.21.4+build.8:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.16.9"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.119.4+1.21.4"
 }
-
-processResources {
-    inputs.property "version", project.version
-
-    filesMatching("fabric.mod.json") {
-        expand "version": project.version
-    }
-}
-
 tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
     it.options.release = 21
 }
-
 java {
-    withSourcesJar()
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
 }
-
-jar {
-    from("LICENSE") {
-        rename { "${it}_${project.base.archivesName.get()}" }
-    }
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": project.version }
 }
