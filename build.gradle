@@ -15,7 +15,7 @@ buildscript {
 plugins {
     id 'java'
     id 'eclipse'
-    id 'com.github.johnrengelman.shadow' version '7.1.2'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
 }
 
 import net.minecraftforge.gradle.common.util.Utils
@@ -41,10 +41,6 @@ tasks.withType(ScalaCompile) {
 tasks.withType(Javadoc) {
     options.encoding = 'UTF-8'
 }
-
-import net.minecraftforge.gradle.common.util.Utils
-import net.minecraftforge.gradle.common.util.VersionJson
-import org.jetbrains.gradle.ext.*
 
 println(' Java: ' + System.getProperty('java.version') +
         ' JVM: ' + System.getProperty('java.vm.version') + '(' + System.getProperty('java.vendor') + ')' +
@@ -86,7 +82,6 @@ dependencies {
     implementation "net.java.dev.jna:jna:5.14.0"
     implementation "net.java.dev.jna:jna-platform:5.14.0"
     implementation 'com.github.Vatuu:discord-rpc:1.6.2'
-
 }
 
 javafx {
