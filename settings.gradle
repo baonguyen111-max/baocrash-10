@@ -5,3 +5,7 @@ pluginManagement {
         mavenCentral()
     }
 }
+
+rootProject.name = 'baocrash-10'
+include ':mcp'
+project(':mcp').projectDir = file('projects/mcp')
