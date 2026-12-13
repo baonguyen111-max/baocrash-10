@@ -15,7 +15,6 @@ buildscript {
 plugins {
     id 'java'
     id 'eclipse'
-    id 'com.github.johnrengelman.shadow' version '8.1.1'
 }
 
 import net.minecraftforge.gradle.common.util.Utils
@@ -104,20 +103,6 @@ patcher {
     patchedSrc = file('src/main/java')
     mappings channel: mappings_channel, version: mappings_version
     mcVersion = minecraft_version
-}
-
-shadowJar {
-    configurations = [project.configurations.runtimeClasspath]
-    archiveClassifier.set('')
-    zip64 = true
-    mergeServiceFiles()
-    manifest {
-        attributes(
-                'Main-Class': 'net.minecraft.client.main.Main',
-                'Implementation-Title': 'XynisClient',
-                'Implementation-Version': '4.1'
-        )
-    }
 }
 
 var assetsFolder = file('run/assets')
